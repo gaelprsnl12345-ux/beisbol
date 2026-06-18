@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Arte del Béisbol | Proyecto Escolar</title>
+    <style>
+        /* Estilos Base y Tipografía Elegante */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        /* Barra de Navegación */
+        header {
+            background-color: #0f172a; /* Azul noche profundo */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        .logo {
+            color: #ffffff;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: #22c55e; /* Verde césped */
+        }
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #22c55e;
+        }
+
+        /* Sección de Portada (Hero) */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), 
+                        url('https://images.unsplash.com/photo-1544045560-7297de6a796a?q=80&w=1200') no-repeat center center/cover;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* Secciones */
+        section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        h2 {
+            color: #0f172a;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-left: 5px solid #22c55e;
+            padding-left: 15px;
+        }
+
+        /* Tarjetas de Reglas Básicas */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        .card {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .card h3 {
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        /* --- Elemento Funcional 1: Pizarrón de Carreras (Scoreboard) --- */
+        .scoreboard {
+            background: #1e293b;
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .score-flex {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .team h4 {
+            font-size: 1.2rem;
+            color: #94a3b8;
+        }
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #22c55e;
+            margin: 10px 0;
+        }
+        .btn-score {
+            background: #334155;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-score:hover {
+            background: #22c55e;
+            color: #0f172a;
+        }
+
+        /* --- Elemento Funcional 2: Datos Curiosos Dinámicos --- */
+        .trivia-box {
+            background: #f0fdf4;
+            border: 1px dashed #22c55e;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        #trivia-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #166534;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-action {
+            background-color: #22c55e;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(34, 197, 94, 0.2);
+            transition: transform 0.1s, background-color 0.2s;
+        }
+        .btn-action:hover {
+            background-color: #16a34a;
+        }
+        .btn-action:active {
+            transform: scale(0.98);
+        }
+
+        /* Integrantes */
+        .member-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+        .member-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .member-list li span {
+            color: #64748b;
+        }
+
+        /* Pie de Página */
+        footer {
+            background-color: #0f172a;
+            color: #64748b;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegación Funcional -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">BÉISBOL<span>.edu</span></div>
+            <nav>
+                <a href="#historia">Historia</a>
+                <a href="#reglas">Conceptos</a>
+                <a href="#marcador">Marcador</a>
+                <a href="#equipo">Equipo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Presentación Principal -->
+    <div class="hero">
+        <h1>El Rey de los Deportes</h1>
+        <p>Una mirada escolar a la estrategia, la pasión y la ciencia detrás del béisbol.</p>
+    </div>
+
+    <!-- Contenido -->
+    <div class="container">
+        
+        <!-- Sección 1: Historia -->
+        <section id="historia">
+            <h2>Introducción e Historia</h2>
+            <p>El béisbol es mucho más que lanzar y batear una pelota; es un deporte de altísima estrategia táctica y precisión matemática. Aunque sus orígenes exactos son debatidos, el juego moderno evolucionó en Norteamérica a mediados del siglo XIX, convirtiéndose en un pilar cultural y deportivo en todo el mundo.</p>
+        </section>
+
+        <!-- Sección 2: Reglas -->
+        <section id="reglas">
+            <h2>Conceptos Esenciales</h2>
+            <p>A diferencia de otros deportes cronometrados, el béisbol se juega por entradas (innings) y el objetivo estratégico es avanzar por las bases hasta anotar.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Las 9 Entradas</h3>
+                    <p>Un partido estándar no tiene reloj; se compone de 9 etapas donde ambos equipos tienen la oportunidad de batear y defender.</p>
+                </div>
+                <div class="card">
+                    <h3>El Duelo</h3>
+                    <p>El núcleo del juego es el enfrentamiento psicológico y físico entre el lanzador (pitcher) y el bateador.</p>
+                </div>
+            </div>
+
+            <!-- Mini Funcionalidad de Datos Curiosos -->
+            <div class="trivia-box">
+                <div id="trivia-text">¡Haz clic abajo para descubrir un dato interesante sobre el béisbol!</div>
+                <button class="btn-action" onclick="mostrarDato()">Siguiente Dato Curioso</button>
+            </div>
+        </section>
+
+        <!-- Sección 3: Marcador Funcional -->
+        <section id="marcador">
+            <h2>Elemento Interactivo: Pizarrón de Juego</h2>
+            <p>Usa este simulador dinámico para controlar las carreras de un juego de béisbol imaginario directamente desde la página.</p>
+            
+            <div class="scoreboard">
+                <div class="score-flex">
+                    <div class="team">
+                        <h4>Local</h4>
+                        <div class="score" id="score-local">0</div>
+                        <button class="btn-score" onclick="sumarCarrera('local')">+1 Carrera</button>
+                    </div>
+                    <div style="font-size: 1.5rem; color: #64748b;">VS</div>
+                    <div class="team">
+                        <h4>Visitante</h4>
+                        <div class="score" id="score-visitante">0</div>
+                        <button class="btn-score" onclick="sumarCarrera('visitante')">+1 Carrera</button>
+                    </div>
+                </div>
+                <button class="btn-score" style="background:#ef4444;" onclick="reiniciarJuego()">Reiniciar Pizarra</button>
+            </div>
+        </section>
+
+        <!-- Sección 4: Integrantes del Equipo Escolar -->
+        <section id="equipo">
+            <h2>Equipo de Trabajo</h2>
+            <ul class="member-list">
+                <li><strong>Estudiante 1</strong> <span>Rol: Programación HTML/CSS</span></li>
+                <li><strong>Estudiante 2</strong> <span>Rol: Lógica JavaScript</span></li>
+                <li><strong>Estudiante 3</strong> <span>Rol: Investigación de Contenido</span></li>
+            </ul>
+        </section>
+
+    </div>
+
+    <!-- Pie de Página -->
+    <footer>
+        <p>&copy; 2026 - Proyecto Escolar Creado para la Materia de Informática / Deportes.</p>
+    </footer>
+
+    <!-- Lógica de Funcionamiento (JavaScript) -->
+    <script>
+        // Lógica del Marcador
+        let carrerasLocal = 0;
+        let carrerasVisitante = 0;
+
+        function sumarCarrera(equipo) {
+            if (equipo === 'local') {
+                carrerasLocal++;
+                document.getElementById('score-local').innerText = carrerasLocal;
+            } else {
+                carrerasVisitante++;
+                document.getElementById('score-visitante').innerText = carrerasVisitante;
+            }
+        }
+
+        function reiniciarJuego() {
+            carrerasLocal = 0;
+            carrerasVisitante = 0;
+            document.getElementById('score-local').innerText = 0;
+            document.getElementById('score-visitante').innerText = 0;
+        }
+
+        // Lógica de Datos Curiosos
+        const datosBeisbol = [
+            "La pelota oficial de béisbol tiene exactamente 108 costuras hechas a mano.",
+            "El partido más largo de las Grandes Ligas duró 8 horas y 6 minutos (33 entradas).",
+            "Originalmente, el lanzador tiraba la pelota por debajo de la cadera, como en el sóftbol actual.",
+            "Cal Ripken Jr. tiene el récord de jugar 2,632 partidos de forma consecutiva sin faltar a uno solo.",
+            "La distancia exacta entre las bases es de 90 pies (27.4 metros)."
+        ];
+
+        function mostrarDato() {
+            const indiceAzar = Math.floor(Math.random() * datosBeisbol.length);
+            document.getElementById('trivia-text').innerText = datosBeisbol[indiceAzar];
+        }
+    </script>
+</body>
+</html>
